@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد رهگیری ارزهای دیجیتال</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .sidebar {
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .sidebar .nav-link {
+            color: #ecf0f1;
+            padding: 15px 25px;
+            margin: 5px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .wallet-search {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        
+        .recent-transactions {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .transaction-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-suspicious {
+            background-color: #fee;
+            color: #c53030;
+        }
+        
+        .status-normal {
+            background-color: #f0fff4;
+            color: #38a169;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <div class="text-center mb-4">
+                    <h4 class="text-white">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        پلیس سایبری
+                    </h4>
+                </div>
+                
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="#">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        داشبورد اصلی
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-wallet me-2"></i>
+                        رهگیری والت‌ها
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-exchange-alt me-2"></i>
+                        تراکنش‌ها
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        هشدارها
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        گزارش‌ها
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-cog me-2"></i>
+                        تنظیمات
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>داشبورد رهگیری ارزهای دیجیتال</h2>
+                    <div>
+                        <span class="text-muted me-3">آخرین بروزرسانی: الان</span>
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card text-center">
+                            <div class="stats-icon text-primary">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stats-number text-primary">1,247</div>
+                            <div class="text-muted">والت‌های تحت نظارت</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card text-center">
+                            <div class="stats-icon text-success">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stats-number text-success">8,932</div>
+                            <div class="text-muted">تراکنش امروز</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card text-center">
+                            <div class="stats-icon text-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stats-number text-warning">23</div>
+                            <div class="text-muted">هشدار فعال</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card text-center">
+                            <div class="stats-icon text-danger">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div class="stats-number text-danger">156</div>
+                            <div class="text-muted">والت مسدود شده</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wallet Search -->
+                <div class="wallet-search">
+                    <h5 class="mb-3">
+                        <i class="fas fa-search me-2"></i>
+                        جستجو و رهگیری والت
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" placeholder="آدرس والت یا شناسه تراکنش را وارد کنید...">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select">
+                                <option>همه ارزها</option>
+                                <option>Bitcoin</option>
+                                <option>Ethereum</option>
+                                <option>Tether</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100">
+                                <i class="fas fa-search me-1"></i>
+                                جستجو
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <h5 class="mb-3">
+                        <i class="fas fa-clock me-2"></i>
+                        آخرین تراکنش‌های مشکوک
+                    </h5>
+                    
+                    <div class="transaction-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <strong>1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="text-muted">Bitcoin</span>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>2.5 BTC</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="status-badge status-suspicious">مشکوک</span>
+                            </div>
+                            <div class="col-md-2">
+                                <small class="text-muted">5 دقیقه پیش</small>
+                            </div>
+                            <div class="col-md-1">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <strong>0x742d35Cc6634C0532925a3b8D4C0d886E</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="text-muted">Ethereum</span>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>15.7 ETH</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="status-badge status-normal">عادی</span>
+                            </div>
+                            <div class="col-md-2">
+                                <small class="text-muted">12 دقیقه پیش</small>
+                            </div>
+                            <div class="col-md-1">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <strong>TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="text-muted">Tether</span>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>50,000 USDT</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="status-badge status-suspicious">مشکوک</span>
+                            </div>
+                            <div class="col-md-2">
+                                <small class="text-muted">18 دقیقه پیش</small>
+                            </div>
+                            <div class="col-md-1">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
